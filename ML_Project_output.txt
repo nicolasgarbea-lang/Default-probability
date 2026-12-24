@@ -1,0 +1,223 @@
+[1] 212137
+[1] 212126
+ lines parsed 
+100889 100889 
+[1] 1106
+    rows_matched labels_identical 
+          212126                1 
+[1] 123980
+[1] 19
+firm_years     events 
+     82300        799 
+            firm_years                 events       defaulting_firms 
+                 82300                    799                    758 
+never_defaulting_firms 
+                  9395 
+           firms         defaults one_row_per_firm 
+            3032              758                1 
+      CreditEvent
+fyear    0   1
+  2004 129  43
+  2005 117  39
+  2006 114  38
+  2007 168  56
+  2008 261  87
+  2009  78  26
+  2010  69  23
+  2011  81  27
+  2012  93  31
+  2013  84  28
+  2014 105  35
+  2015 129  43
+  2016 102  34
+  2017  69  23
+  2018  90  30
+  2019 162  54
+  2020  12   4
+  2021  51  17
+  2022 147  49
+  2023 147  49
+  2024  66  22
+  CreditEvent        NI_TA     TL_TA     TL_MC    CASH_TA      WC_TA         BM
+1           0  0.001080385 0.5120080 0.3944485 0.15246179  0.2075387 0.35971253
+2           1 -0.308845928 0.9441725 4.6091104 0.07441253 -0.0703622 0.06065352
+    FCF_DEBT      CFO_CL     CL_CA  EBIT_INT NEG_EQUITY NO_DEBT   LOG_TA
+1  0.1734873  0.17732240 0.5131985  3.556888          0       0 5.324957
+2 -0.1292277 -0.09147115 1.2759630 -1.778543          0       0 4.909831
+      RE_TA     EBIT_TA  SALES_TA   LOG_PRICE
+1 -0.177311  0.02572287 0.7110233  2.11263378
+2 -1.159906 -0.14359706 0.6978624 -0.04809303
+
+  Default NoDefault 
+      758      2274 
+      Default NoDefault
+train     563      1689
+test      195       585
+  Default NoDefault 
+        3         1 
+
+Call:
+ randomForest(x = train[, predictors], y = train[[TARGET]], importance = TRUE) 
+               Type of random forest: classification
+                     Number of trees: 500
+No. of variables tried at each split: 4
+
+        OOB estimate of  error rate: 12.48%
+Confusion matrix:
+          Default NoDefault class.error
+Default       382       181  0.32149201
+NoDefault     100      1589  0.05920663
+[1]  1  5  8 12 15 19
+   ntree mtry       ROC      Sens      Spec
+1    100    1 0.9159983 0.8259712 0.8312518
+2    100    5 0.9128665 0.6446742 0.9431495
+3    100    8 0.9160795 0.6482456 0.9437377
+4    100   12 0.9139428 0.6677945 0.9395957
+5    100   15 0.9129588 0.6588972 0.9431530
+6    100   19 0.9119037 0.6606203 0.9390110
+7    300    1 0.9160765 0.8367481 0.8365772
+8    300    5 0.9170281 0.6481516 0.9455163
+9    300    8 0.9173709 0.6570489 0.9461081
+10   300   12 0.9154805 0.6624687 0.9413743
+11   300   15 0.9146365 0.6642857 0.9437447
+12   300   19 0.9133965 0.6713346 0.9384122
+13   500    1 0.9162490 0.8348997 0.8383524
+14   500    5 0.9179634 0.6481516 0.9455163
+15   500    8 0.9178371 0.6588659 0.9461081
+16   500   12 0.9149589 0.6642544 0.9419660
+17   500   15 0.9144662 0.6624687 0.9449281
+18   500   19 0.9133283 0.6659774 0.9407791
+   ntree mtry       ROC      Sens      Spec
+1    100    1 0.9152877 0.8454707 0.8288928
+2    100    5 0.9160428 0.6483126 0.9461220
+3    100    8 0.9142072 0.6554174 0.9461220
+4    100   12 0.9126692 0.6536412 0.9413854
+5    100   15 0.9122233 0.6554174 0.9407934
+6    100   19 0.9075519 0.6571936 0.9390172
+7    300    1 0.9159424 0.8383659 0.8324452
+8    300    5 0.9178984 0.6536412 0.9473061
+9    300    8 0.9158440 0.6607460 0.9467140
+10   300   12 0.9146189 0.6483126 0.9402013
+11   300   15 0.9126587 0.6536412 0.9396092
+12   300   19 0.9092735 0.6500888 0.9384251
+13   500    1 0.9159750 0.8436945 0.8330373
+14   500    5 0.9177354 0.6536412 0.9461220
+15   500    8 0.9162510 0.6589698 0.9455299
+16   500   12 0.9148124 0.6589698 0.9413854
+17   500   15 0.9131640 0.6589698 0.9384251
+18   500   19 0.9100785 0.6536412 0.9372410
+           ntree mtry       ROC
+10-fold CV   500    5 0.9179634
+LOOCV        300    5 0.9178984
+
+Call:
+ randomForest(x = train[, predictors], y = train[[TARGET]], ntree = best$ntree,      mtry = best$mtry, classwt = CLASSWT, importance = TRUE) 
+               Type of random forest: classification
+                     Number of trees: 500
+No. of variables tried at each split: 5
+
+        OOB estimate of  error rate: 13.14%
+Confusion matrix:
+          Default NoDefault class.error
+Default       365       198   0.3516874
+NoDefault      98      1591   0.0580225
+                           AUC Recall (sensitivity) Precision Specificity
+Naive (always NoDefault)    NA                0.000       NaN       1.000
+Default RF (unweighted)  0.922                0.759     0.729       0.906
+Tuned RF (weighted)      0.918                0.656     0.740       0.923
+                         Balanced accuracy Accuracy
+Naive (always NoDefault)             0.500    0.750
+Default RF (unweighted)              0.832    0.869
+Tuned RF (weighted)                  0.790    0.856
+           Reference
+Prediction  Default NoDefault
+  Default       128        45
+  NoDefault      67       540
+           MeanDecreaseAccuracy
+TL_MC                 54.644430
+LOG_PRICE             39.273074
+TL_TA                 34.131459
+EBIT_INT              32.670050
+LOG_TA                23.398004
+CFO_CL                19.131144
+CL_CA                 17.459159
+NI_TA                 17.026894
+EBIT_TA               16.353334
+WC_TA                 16.025228
+RE_TA                 14.648898
+BM                    12.972265
+FCF_DEBT              11.893883
+CASH_TA               10.348028
+INDUSTRY               9.740237
+SALES_TA               9.252513
+COUNTRY                7.624432
+NEG_EQUITY             4.778617
+NO_DEBT                2.912492
+             Default
+TL_MC      69.361888
+LOG_PRICE  47.721012
+EBIT_INT   41.749460
+TL_TA      38.242103
+NI_TA      32.721061
+CFO_CL     31.574856
+EBIT_TA    29.789132
+LOG_TA     22.328839
+CL_CA      21.871291
+RE_TA      21.667745
+WC_TA      17.372093
+BM         13.703818
+CASH_TA    12.566935
+FCF_DEBT   10.897472
+INDUSTRY    9.781517
+SALES_TA    8.789945
+COUNTRY     6.467488
+NO_DEBT     4.658986
+NEG_EQUITY  4.197273
+null device 
+          1 
+R version 4.5.2 (2025-10-31 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_Switzerland.utf8  LC_CTYPE=English_Switzerland.utf8   
+[3] LC_MONETARY=English_Switzerland.utf8 LC_NUMERIC=C                        
+[5] LC_TIME=English_Switzerland.utf8    
+
+time zone: Europe/Berlin
+tzcode source: internal
+
+attached base packages:
+[1] parallel  stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+[1] doParallel_1.0.17    iterators_1.0.14     foreach_1.5.2       
+[4] caret_7.0-1          lattice_0.22-7       ggplot2_4.0.1       
+[7] randomForest_4.7-1.2
+
+loaded via a namespace (and not attached):
+ [1] future_1.76.0        generics_0.1.4       class_7.3-23        
+ [4] stringi_1.8.7        pROC_1.19.1          listenv_1.0.0       
+ [7] digest_0.6.39        magrittr_2.0.4       grid_4.5.2          
+[10] timechange_0.3.0     RColorBrewer_1.1-3   cellranger_1.1.0    
+[13] plyr_1.8.9           Matrix_1.7-4         writexl_2.0.1       
+[16] e1071_1.7-17         ModelMetrics_1.2.2.2 nnet_7.3-20         
+[19] survival_3.8-3       purrr_1.2.1          scales_1.4.0        
+[22] codetools_0.2-20     lava_1.9.3           cli_3.6.5           
+[25] rlang_1.1.7          hardhat_1.4.3        parallelly_1.48.0   
+[28] future.apply_1.20.2  splines_4.5.2        withr_3.0.2         
+[31] prodlim_2026.03.11   tools_4.5.2          reshape2_1.4.5      
+[34] dplyr_1.1.4          recipes_1.4.0        globals_0.19.1      
+[37] vctrs_0.7.1          R6_2.6.1             rpart_4.1.24        
+[40] proxy_0.4-29         stats4_4.5.2         lifecycle_1.0.5     
+[43] lubridate_1.9.4      stringr_1.6.0        MASS_7.3-65         
+[46] pkgconfig_2.0.3      pillar_1.11.1        gtable_0.3.6        
+[49] glue_1.8.0           data.table_1.18.0    Rcpp_1.1.1          
+[52] tibble_3.3.1         tidyselect_1.2.1     farver_2.1.2        
+[55] nlme_3.1-168         labeling_0.4.3       ipred_0.9-16        
+[58] timeDate_4052.112    gower_1.0.2          compiler_4.5.2      
+[61] S7_0.2.1             readxl_1.4.5        

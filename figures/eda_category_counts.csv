@@ -1,0 +1,33 @@
+"Variable","Level","Class","Freq"
+"INDUSTRY","0","Credit event",2
+"INDUSTRY","1","Credit event",133
+"INDUSTRY","2","Credit event",172
+"INDUSTRY","3","Credit event",168
+"INDUSTRY","4","Credit event",69
+"INDUSTRY","5","Credit event",71
+"INDUSTRY","7","Credit event",93
+"INDUSTRY","8","Credit event",31
+"INDUSTRY","9","Credit event",19
+"INDUSTRY","0","No credit event",9
+"INDUSTRY","1","No credit event",189
+"INDUSTRY","2","No credit event",552
+"INDUSTRY","3","No credit event",607
+"INDUSTRY","4","No credit event",150
+"INDUSTRY","5","No credit event",200
+"INDUSTRY","7","No credit event",413
+"INDUSTRY","8","No credit event",116
+"INDUSTRY","9","No credit event",38
+"COUNTRY","USA","Credit event",711
+"COUNTRY","CAN","Credit event",14
+"COUNTRY","Other","Credit event",33
+"COUNTRY","USA","No credit event",2001
+"COUNTRY","CAN","No credit event",111
+"COUNTRY","Other","No credit event",162
+"NEG_EQUITY","0","Credit event",393
+"NEG_EQUITY","1","Credit event",365
+"NEG_EQUITY","0","No credit event",1955
+"NEG_EQUITY","1","No credit event",319
+"NO_DEBT","0","Credit event",681
+"NO_DEBT","1","Credit event",77
+"NO_DEBT","0","No credit event",1755
+"NO_DEBT","1","No credit event",519
